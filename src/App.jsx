@@ -27,7 +27,7 @@ const SKILLS = [
   },
   {
     icon: "Activity", label: "Monitoring & Logging", labelVi: "Giám sát & Nhật ký",
-    tags: ["Prometheus", "Prometheus Operator", "kube-prometheus-stack", "Thanos", "Grafana", "Alertmanager", "Elasticsearch", "Kibana", "Sentry"],
+    tags: ["Prometheus", "Prometheus Operator", "kube-prometheus-stack", "Thanos", "Grafana", "Alertmanager", "Elasticsearch", "Kibana", "Sentry", "OpenTelemetry", "Elastic APM", "Grafana Tempo"],
   },
   {
     icon: "Settings2", label: "CI/CD, GitOps & Automation", labelVi: "CI/CD, GitOps & Tự động hóa",
@@ -35,13 +35,13 @@ const SKILLS = [
   },
   {
     icon: "Network", label: "Networking & Security", labelVi: "Mạng & Bảo mật",
-    tags: ["Nginx/OpenResty", "HAProxy", "DNS", "TCP/IP", "TLS", "RBAC", "NetworkPolicy", "Keepalived (VRRP)", "Cloudflare", "VPN", "pfSense", "Vault", "Emissary-ingress", "IDS/IPS"],
+    tags: ["Nginx/OpenResty", "HAProxy", "DNS", "TCP/IP", "TLS", "RBAC", "NetworkPolicy", "Cilium", "Hubble", "Keepalived (VRRP)", "Cloudflare", "VPN", "pfSense", "Vault", "Emissary-ingress", "IDS/IPS"],
     extraTags: ["Load balancing", "Server hardening"],
     extraTagsVi: ["Cân bằng tải", "Gia cố máy chủ"],
   },
   {
-    icon: "Database", label: "Databases & Messaging", labelVi: "Cơ sở dữ liệu & Hàng đợi",
-    tags: ["MySQL/RDS", "PostgreSQL", "MariaDB", "SQL Server", "Redis", "RabbitMQ"],
+    icon: "Database", label: "Databases & Caching", labelVi: "Cơ sở dữ liệu & Bộ nhớ đệm",
+    tags: ["MySQL/RDS", "PostgreSQL", "MariaDB", "SQL Server", "Redis"],
   },
 ];
 
@@ -59,23 +59,42 @@ const EXPERIENCES = [
     role: "DevOps Engineer", company: "OpenCommerce Group (OCG)",
     period: "08/2026 – Present", color: "#c6a77d",
     roleVi: "Kỹ sư DevOps", periodVi: "08/2026 – Hiện tại",
-    bullets: [
-      "Operate production Kubernetes clusters on AWS EKS and trace pod failures through application state, scheduling constraints, and node capacity.",
-      "Analyze workload demand to recommend CPU, memory, and node group sizing, including where Graviton instances are a fit.",
-      "Assess autoscaling from RabbitMQ workers to cluster capacity, including how node changes affect service availability.",
-      "Review AWS infrastructure against traffic flows and service dependencies to identify opportunities to improve resource utilization.",
-      "Correlate metrics, logs, and Kubernetes events during production incidents to narrow down causes across application, network, and database layers.",
-      "Analyze resource usage trends and review production log collection, rotation, and retention.",
-      "Work with GitLab CI/CD and ArgoCD on application delivery. Investigate Kubernetes access and review network policies.",
-    ],
-    bulletsVi: [
-      "Vận hành cụm Kubernetes trên AWS EKS và truy nguyên sự cố Pod bằng cách đối chiếu trạng thái ứng dụng, điều kiện lập lịch và tài nguyên trên node.",
-      "Phân tích mức sử dụng CPU và bộ nhớ để đề xuất cấu hình phù hợp cho ứng dụng và nhóm node, bao gồm đánh giá các loại máy chủ Graviton.",
-      "Đánh giá khả năng tự động mở rộng từ worker RabbitMQ đến cụm Kubernetes, đồng thời xem xét ảnh hưởng của việc thay đổi node đến tính sẵn sàng của dịch vụ.",
-      "Rà soát hạ tầng AWS theo luồng lưu lượng và phụ thuộc giữa các dịch vụ để đề xuất phương án sử dụng tài nguyên hiệu quả hơn.",
-      "Đối chiếu metrics, log và sự kiện Kubernetes để khoanh vùng nguyên nhân sự cố production qua các tầng ứng dụng, mạng và cơ sở dữ liệu.",
-      "Phân tích xu hướng sử dụng tài nguyên và rà soát quy trình thu thập, luân chuyển và lưu giữ nhật ký hệ thống.",
-      "Tham gia vận hành luồng triển khai với GitLab CI/CD và ArgoCD, điều tra quyền truy cập Kubernetes và rà soát chính sách mạng.",
+    skills: [
+      {
+        label: "AWS & Cloud Infrastructure", labelVi: "Hạ tầng AWS",
+        detail: "EKS, EC2, Graviton, VPC, NAT Gateway, subnets, route tables, ENIs, ALB/NLB, CloudFront, S3, RDS",
+      },
+      {
+        label: "Kubernetes & Autoscaling", labelVi: "Kubernetes & Tự động mở rộng",
+        detail: "Karpenter, HPA, KEDA, scheduling, resource requests and limits, node capacity, workload sizing",
+        detailVi: "Karpenter, HPA, KEDA, lập lịch Pod, requests/limits, năng lực node và phân bổ tài nguyên",
+      },
+      {
+        label: "Reliability & Troubleshooting", labelVi: "Độ tin cậy & Xử lý sự cố",
+        detail: "Root cause analysis, Pod and node lifecycle, PDB, readiness, graceful shutdown",
+        detailVi: "Phân tích nguyên nhân gốc, vòng đời Pod và node, PDB, readiness, graceful shutdown",
+      },
+      {
+        label: "Monitoring & Alerting", labelVi: "Giám sát & Cảnh báo",
+        detail: "Prometheus, Prometheus Operator, kube-prometheus-stack, Thanos, Grafana, Alertmanager",
+      },
+      {
+        label: "Logging, APM & Distributed Tracing", labelVi: "Nhật ký, APM & Truy vết phân tán",
+        detail: "Elasticsearch, Kibana, OpenResty, Sentry, OpenTelemetry, Elastic APM, Grafana Tempo",
+      },
+      {
+        label: "Kubernetes Networking & Access", labelVi: "Mạng Kubernetes & Kiểm soát truy cập",
+        detail: "Cilium, Hubble, AWS VPC CNI, NetworkPolicy, Kubernetes RBAC, Amazon Cognito",
+      },
+      {
+        label: "Databases & Caching", labelVi: "Cơ sở dữ liệu & Bộ nhớ đệm",
+        detail: "Amazon RDS for MySQL, MySQL replication, PostgreSQL, Redis",
+        detailVi: "Amazon RDS for MySQL, sao chép dữ liệu MySQL, PostgreSQL, Redis",
+      },
+      {
+        label: "CI/CD & GitOps", labelVi: "CI/CD & GitOps",
+        detail: "GitLab CI/CD, ArgoCD",
+      },
     ],
   },
   {
@@ -171,15 +190,15 @@ const COPY = {
       { id: "contact", label: "Contact" },
     ],
     location: "Ha Noi, Vietnam · DevOps Engineer",
-    intro: "I operate cloud infrastructure on AWS and Kubernetes, automate software delivery, and troubleshoot production systems.",
-    heroStats: [["2+", "Years"], [PROJECTS.length, "Selected projects"], ["3", "Companies"]],
+    intro: "I operate AWS and Kubernetes platforms with a focus on service reliability, capacity scaling, and automated releases.",
+    heroStats: [["2+", "Years"], [PROJECTS.length, "Selected projects"], [EXPERIENCES.length, "Companies"]],
     scroll: "Scroll",
     description: "Nguyễn Việt Hùng is a DevOps Engineer working with AWS EKS, Kubernetes, observability, CI/CD automation, and production troubleshooting.",
     aboutEyebrow: "About",
     aboutTitle: <>Engineering<br /><em>reliable</em><br />systems.</>,
     aboutParagraphs: [
-      "At OpenCommerce Group, I use telemetry to trace incidents across application and infrastructure layers and recommend changes to resource allocation and capacity.",
-      "I bring a background in Linux and VMware operations, database high availability and recovery, and automating application delivery across environments.",
+      "At OpenCommerce Group, I use observability data to trace the root causes of production incidents and assess how Kubernetes workloads should be sized and scaled.",
+      "My experience spans operating Linux and VMware infrastructure for digital wallets, maintaining highly available databases, and automating application releases across environments.",
     ],
     education: "Education",
     university: "University of Engineering and Technology",
@@ -187,20 +206,15 @@ const COPY = {
     gpa: "GPA",
     stats: [
       { num: PROJECTS.length, suffix: "", label: "Selected projects" },
-      { num: 3, suffix: "", label: "Companies" },
+      { num: EXPERIENCES.length, suffix: "", label: "Companies" },
       { num: 10, suffix: "+", label: "Tech Stack" },
       { num: 2, suffix: "+ yrs", label: "Experience" },
     ],
     career: "Career",
+    roleSkills: "Technical skills",
     experienceTitle: <>Work <em>Experience</em></>,
     expertise: "Expertise",
     skillsTitle: <>Technical <em>Skills</em></>,
-    exploringTitle: "Currently exploring",
-    exploring: [
-      "Distributed tracing with OpenTelemetry, Elastic APM, Tempo, and Jaeger.",
-      "Cilium/Hubble, AWS VPC CNI chaining, and L3/L4 traffic visibility.",
-      "k6 performance testing with scenarios based on real traffic and logs.",
-    ],
     work: "Work",
     projectsTitle: <>Selected <em>Projects</em></>,
     projectLink: "Link",
@@ -222,15 +236,15 @@ const COPY = {
       { id: "contact", label: "Liên hệ" },
     ],
     location: "Hà Nội, Việt Nam · Kỹ sư DevOps",
-    intro: "Tôi tập trung vào vận hành hạ tầng AWS và Kubernetes, tự động hóa triển khai và xử lý sự cố trên hệ thống đang phục vụ người dùng.",
-    heroStats: [["2+", "Năm"], [PROJECTS.length, "Dự án tiêu biểu"], ["3", "Công ty"]],
+    intro: "Tôi vận hành nền tảng AWS và Kubernetes, tập trung vào độ tin cậy của dịch vụ, khả năng mở rộng theo nhu cầu và tự động hóa phát hành.",
+    heroStats: [["2+", "Năm"], [PROJECTS.length, "Dự án tiêu biểu"], [EXPERIENCES.length, "Công ty"]],
     scroll: "Cuộn xuống",
     description: "Nguyễn Việt Hùng, kỹ sư DevOps tập trung vào AWS EKS, Kubernetes, quan sát hệ thống, tự động hóa CI/CD và xử lý sự cố production.",
     aboutEyebrow: "Giới thiệu",
-    aboutTitle: <>Kiến tạo<br />hệ thống <em>tin cậy.</em></>,
+    aboutTitle: <>Kiến tạo<br />hệ thống<br /><em>tin cậy.</em></>,
     aboutParagraphs: [
-      "Tại OpenCommerce Group, tôi phân tích dữ liệu giám sát để xác định nguyên nhân gốc của sự cố ở tầng ứng dụng và hạ tầng, đồng thời đề xuất phương án phân bổ tài nguyên và mở rộng hệ thống.",
-      "Tôi có nền tảng vận hành Linux và VMware, duy trì tính sẵn sàng và khả năng phục hồi của cơ sở dữ liệu, cũng như tự động hóa triển khai qua nhiều môi trường.",
+      "Tại OpenCommerce Group, tôi đối chiếu số liệu giám sát, nhật ký và sự kiện để truy nguyên sự cố từ ứng dụng đến hạ tầng. Tôi dùng dữ liệu vận hành để đề xuất cách phân bổ tài nguyên và mở rộng hệ thống.",
+      "Kinh nghiệm của tôi trải từ vận hành hạ tầng Linux và VMware cho các nền tảng ví điện tử, duy trì tính sẵn sàng của cơ sở dữ liệu đến tự động hóa phát hành ứng dụng qua nhiều môi trường.",
     ],
     education: "Học vấn",
     university: "Trường Đại học Công nghệ",
@@ -238,20 +252,15 @@ const COPY = {
     gpa: "Điểm GPA",
     stats: [
       { num: PROJECTS.length, suffix: "", label: "Dự án tiêu biểu" },
-      { num: 3, suffix: "", label: "Công ty" },
+      { num: EXPERIENCES.length, suffix: "", label: "Công ty" },
       { num: 10, suffix: "+", label: "Công nghệ" },
       { num: 2, suffix: "+ năm", label: "Kinh nghiệm" },
     ],
     career: "Sự nghiệp",
+    roleSkills: "Kỹ năng chuyên môn",
     experienceTitle: <>Kinh nghiệm <em>làm việc</em></>,
     expertise: "Chuyên môn",
     skillsTitle: <>Kỹ năng <em>kỹ thuật</em></>,
-    exploringTitle: "Đang tìm hiểu",
-    exploring: [
-      "Truy vết phân tán với OpenTelemetry, Elastic APM, Tempo và Jaeger.",
-      "Cilium/Hubble, AWS VPC CNI chaining và quan sát lưu lượng L3/L4.",
-      "Kiểm thử hiệu năng bằng k6, chọn kịch bản dựa trên lưu lượng và log thực tế.",
-    ],
     work: "Sản phẩm",
     projectsTitle: <>Dự án <em>tiêu biểu</em></>,
     projectLink: "Xem",
@@ -787,10 +796,19 @@ export default function Portfolio() {
                     {isVietnamese ? exp.periodVi : exp.period}
                   </span>
                 </div>
-                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 5 }}>
-                  {(isVietnamese ? exp.bulletsVi : exp.bullets).map((b, j) => (
-                    <li key={j} style={{ display: "flex", gap: 8, fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, lineHeight: 1.8, color: T.textFaint }}>
-                      <span style={{ color: exp.color, flexShrink: 0, marginTop: 2 }}>▸</span><span>{b}</span>
+                {exp.skills && (
+                  <h3 style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, fontWeight: 600, color: T.textHeading, margin: "14px 0 10px" }}>
+                    {content.roleSkills}
+                  </h3>
+                )}
+                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: exp.skills ? 8 : 5 }}>
+                  {(exp.skills ?? (isVietnamese ? exp.bulletsVi : exp.bullets).map(detail => ({ detail }))).map(({ label, labelVi, detail, detailVi }) => (
+                    <li key={label ?? detail} style={{ display: "flex", gap: 8, fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, lineHeight: 1.8, color: T.textFaint }}>
+                      <span aria-hidden="true" style={{ color: exp.color, flexShrink: 0, marginTop: 2 }}>▸</span>
+                      <span>
+                        {label && <><strong style={{ color: T.textHeading }}>{isVietnamese ? labelVi : label}</strong>{" · "}</>}
+                        {isVietnamese ? detailVi ?? detail : detail}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -825,14 +843,6 @@ export default function Portfolio() {
             </FadeUp>
           ))}
         </div>
-        <FadeUp>
-          <div className="skill-card" style={{ marginTop: 14 }}>
-            <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, color: T.textHeading, margin: 0 }}>{content.exploringTitle}</h3>
-            <ul style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, lineHeight: 1.8, color: T.textFaint, margin: 0, paddingInlineStart: 18 }}>
-              {content.exploring.map(topic => <li key={topic}>{topic}</li>)}
-            </ul>
-          </div>
-        </FadeUp>
       </section>
 
       <div className="divider-line" />
