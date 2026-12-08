@@ -3,7 +3,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import {
   Github, Linkedin, Mail, ExternalLink,
   ChevronDown, Menu, X, ArrowUpRight,
-  Server, Cloud, Shield, Database, Network, Code2, Activity, Settings2,
+  Server, Cloud, Database, Network, Activity, Settings2,
   Sun, Moon
 } from "lucide-react";
 
@@ -15,14 +15,34 @@ const Facebook = ({ size = 24 }) => (
 );
 
 const SKILLS = [
-  { icon: "Server",    label: "Kubernetes & Docker",            labelVi: "Kubernetes & Docker",             tags: ["Kubernetes", "Docker", "Helm Chart", "ArgoCD", "Vault", "containerd", "emissary-ingress"] },
-  { icon: "Settings2", label: "CI/CD & Automation",             labelVi: "CI/CD & Tự động hóa",              tags: ["Jenkins", "GitLab CI", "Ansible", "GitOps"] },
-  { icon: "Activity",  label: "Monitoring & Logging",           labelVi: "Giám sát & Nhật ký",               tags: ["Prometheus", "Grafana", "Alert Manager", "Sentry", "ELK Stack"] },
-  { icon: "Cloud",     label: "Cloud & Virtualization",         labelVi: "Đám mây & Ảo hóa",                 tags: ["AWS", "Google Cloud Platform", "VMware ESXi", "vSphere", "vCenter"] },
-  { icon: "Database",  label: "Database Administration",        labelVi: "Quản trị cơ sở dữ liệu",           tags: ["PostgreSQL", "MariaDB Cluster", "SQL Server", "Redis", "RabbitMQ"] },
-  { icon: "Network",   label: "High Availability & Networking", labelVi: "Tính sẵn sàng cao & Mạng",         tags: ["Keepalived (VRRP)", "pfSense Firewall", "Cloudflare", "TCP/IP", "DNS", "Load Balancing", "VPN"] },
-  { icon: "Shield",    label: "Security",                       labelVi: "Bảo mật",                          tags: ["IDS/IPS", "Antivirus", "Hardening Server", "Tuning Server"] },
-  { icon: "Code2",     label: "Programming & Scripting",        labelVi: "Lập trình & Viết kịch bản",        tags: ["JavaScript", "TypeScript", "Node.js", "React", "Python", "Bash Script"] },
+  {
+    icon: "Cloud", label: "AWS & Infrastructure", labelVi: "AWS & Hạ tầng",
+    tags: ["IAM", "EC2", "EKS", "VPC", "NAT Gateway", "Security Groups", "S3", "CloudFront", "ALB/NLB", "RDS", "Cognito", "Linux", "Google Cloud Platform", "VMware ESXi", "vSphere", "vCenter"],
+  },
+  {
+    icon: "Server", label: "Containers & Autoscaling", labelVi: "Container & Tự động mở rộng",
+    tags: ["Docker", "Kubernetes", "Helm", "Karpenter", "HPA", "KEDA", "containerd", "PDB"],
+    extraTags: ["Resource management", "Scheduling"],
+    extraTagsVi: ["Quản lý tài nguyên", "Lập lịch"],
+  },
+  {
+    icon: "Activity", label: "Monitoring & Logging", labelVi: "Giám sát & Nhật ký",
+    tags: ["Prometheus", "Prometheus Operator", "kube-prometheus-stack", "Thanos", "Grafana", "Alertmanager", "Elasticsearch", "Kibana", "Sentry"],
+  },
+  {
+    icon: "Settings2", label: "CI/CD, GitOps & Automation", labelVi: "CI/CD, GitOps & Tự động hóa",
+    tags: ["GitLab CI/CD", "Jenkins", "ArgoCD", "GitOps", "Terraform", "Ansible", "Bash", "Python"],
+  },
+  {
+    icon: "Network", label: "Networking & Security", labelVi: "Mạng & Bảo mật",
+    tags: ["Nginx/OpenResty", "HAProxy", "DNS", "TCP/IP", "TLS", "RBAC", "NetworkPolicy", "Keepalived (VRRP)", "Cloudflare", "VPN", "pfSense", "Vault", "Emissary-ingress", "IDS/IPS"],
+    extraTags: ["Load balancing", "Server hardening"],
+    extraTagsVi: ["Cân bằng tải", "Gia cố máy chủ"],
+  },
+  {
+    icon: "Database", label: "Databases & Messaging", labelVi: "Cơ sở dữ liệu & Hàng đợi",
+    tags: ["MySQL/RDS", "PostgreSQL", "MariaDB", "SQL Server", "Redis", "RabbitMQ"],
+  },
 ];
 
 const SKILL_ICONS = {
@@ -32,87 +52,88 @@ const SKILL_ICONS = {
   Cloud:     <Cloud size={18} />,
   Database:  <Database size={18} />,
   Network:   <Network size={18} />,
-  Shield:    <Shield size={18} />,
-  Code2:     <Code2 size={18} />,
 };
 
 const EXPERIENCES = [
   {
-    role: "DevOps & System Engineer", company: "PayTech JSC", location: "Cau Giay, Ha Noi",
-    period: "02/2025 – Present", color: "#c6a77d",
-    note: "Products: VitaPay & eMoney (Digital Wallet Applications)",
-    roleVi: "Kỹ sư DevOps & Hệ thống", locationVi: "Cầu Giấy, Hà Nội",
-    periodVi: "02/2025 – Hiện tại",
-    noteVi: "Sản phẩm: VitaPay & eMoney (Ứng dụng ví điện tử)",
+    role: "DevOps Engineer", company: "OpenCommerce Group (OCG)",
+    period: "08/2026 – Present", color: "#c6a77d",
+    roleVi: "Kỹ sư DevOps", periodVi: "08/2026 – Hiện tại",
     bullets: [
-      "Managed and maintained complete server infrastructure for VitaPay and eMoney digital wallet platforms.",
-      "Operated and optimized MariaDB cluster and PostgreSQL primary-standby cluster, including backup, restoration, and load balancing for high availability.",
-      "Designed and implemented CI/CD pipelines using Jenkins for services.",
-      "Built and maintained a centralized log server aggregating logs from all application systems.",
-      "Implemented OS-level and database backups across all 3 environments (VM server, cloud, local disk) ensuring disaster recovery readiness.",
-      "Deployed centralized monitoring system (Prometheus + Grafana + Alert Manager) covering all infrastructure components.",
-      "Configured Keepalived (VRRP) for high availability, ensuring zero-downtime failover and continuous system operation.",
-      "Managed Cloudflare for DNS management, DDoS protection, SSL termination, and traffic proxying.",
-      "Managed VMware vSphere and vCenter environments for VM provisioning and lifecycle management.",
-      "Collaborated with Viettel, VinaPhone, and MobiFone on VAS projects: physical server installation at telecom DCs, hardening, and monitoring on telecom cloud.",
-      "Built and managed Docker and Kubernetes infrastructure for new services, using Helm charts, Emissary-ingress, Vault, and ArgoCD for application delivery, ingress routing, secrets management, and GitOps workflows.",
-      "Developed an AI agent system to automate incident diagnosis and remediation, significantly reducing MTTR.",
+      "Operate AWS EKS and troubleshoot Pending pods and CrashLoopBackOff by checking scheduling, resource requests and limits, and node capacity.",
+      "Analyze resource usage to recommend workload and node group sizing, including ARM-based Graviton instances.",
+      "Work with Karpenter, HPA, and KEDA on RabbitMQ worker scaling. Investigate consolidation, eviction, PDBs, readiness, and graceful shutdown.",
+      "Review EC2, VPC, NAT gateways, subnets, route tables, ENIs, CloudFront, S3, and load balancers against traffic and dependencies to recommend changes.",
+      "Track resource usage and investigate incidents with Prometheus Operator (kube-prometheus-stack), Thanos, Grafana, and Alertmanager.",
+      "Analyze OpenResty logs in Elasticsearch and Kibana. Review data streams, log volume, rollover, and retention.",
+      "Help investigate reverse proxy, RDS/MySQL and replication, Redis, and Sentry/PostgreSQL incidents using metrics, logs, and events.",
+      "Work with GitLab CI/CD and ArgoCD for GitOps. Review NetworkPolicy and trace access from Cognito through Kubernetes RBAC.",
     ],
     bulletsVi: [
-      "Quản lý và duy trì toàn bộ hạ tầng máy chủ cho hai nền tảng ví điện tử VitaPay và eMoney.",
-      "Vận hành và tối ưu cụm MariaDB cùng cụm PostgreSQL primary-standby, bao gồm sao lưu, phục hồi và cân bằng tải nhằm đảm bảo tính sẵn sàng cao.",
-      "Thiết kế và triển khai pipeline CI/CD bằng Jenkins cho các dịch vụ.",
-      "Xây dựng và duy trì máy chủ nhật ký tập trung, tổng hợp log từ toàn bộ hệ thống ứng dụng.",
-      "Triển khai sao lưu hệ điều hành và cơ sở dữ liệu trên ba môi trường (máy chủ VM, cloud và ổ đĩa cục bộ), đảm bảo khả năng khôi phục sau sự cố.",
-      "Triển khai hệ thống giám sát tập trung (Prometheus + Grafana + Alert Manager) cho toàn bộ thành phần hạ tầng.",
-      "Cấu hình Keepalived (VRRP) để đảm bảo tính sẵn sàng cao, chuyển đổi dự phòng không gián đoạn và duy trì hoạt động liên tục.",
-      "Quản lý Cloudflare cho DNS, bảo vệ DDoS, kết cuối SSL và proxy lưu lượng.",
-      "Quản lý môi trường VMware vSphere và vCenter phục vụ cấp phát VM và quản lý vòng đời.",
-      "Phối hợp với Viettel, VinaPhone và MobiFone trong các dự án VAS: lắp đặt máy chủ vật lý tại DC viễn thông, gia cố bảo mật và giám sát trên cloud viễn thông.",
-      "Xây dựng và quản lý hạ tầng Docker, Kubernetes cho các dịch vụ mới bằng Helm chart, Emissary-ingress, Vault và ArgoCD để triển khai ứng dụng, định tuyến ingress, quản lý bí mật và vận hành GitOps.",
-      "Phát triển hệ thống AI agent tự động chẩn đoán và khắc phục sự cố, giúp giảm đáng kể MTTR.",
+      "Vận hành AWS EKS và xử lý Pod Pending, CrashLoopBackOff bằng cách kiểm tra scheduling, requests/limits và tài nguyên còn trống trên node.",
+      "Phân tích mức sử dụng tài nguyên để đề xuất cấu hình phù hợp cho workload và node group, kể cả instance ARM/Graviton.",
+      "Làm việc với Karpenter, HPA và KEDA để scale worker theo RabbitMQ. Điều tra consolidation, eviction, PDB, readiness và graceful shutdown.",
+      "Rà soát EC2, VPC, NAT Gateway, subnet, route table, ENI, CloudFront, S3 và load balancer theo lưu lượng và phụ thuộc để đề xuất tối ưu.",
+      "Theo dõi tài nguyên và điều tra sự cố với Prometheus Operator (kube-prometheus-stack), Thanos, Grafana và Alertmanager.",
+      "Phân tích log OpenResty trên Elasticsearch và Kibana. Rà soát data stream, dung lượng log, rollover và thời gian lưu.",
+      "Tham gia điều tra sự cố reverse proxy, RDS/MySQL và replication, Redis và Sentry/PostgreSQL qua metrics, log và sự kiện.",
+      "Làm việc với GitLab CI/CD và ArgoCD theo GitOps. Rà soát NetworkPolicy và truy vết quyền truy cập từ Cognito đến Kubernetes RBAC.",
+    ],
+  },
+  {
+    role: "DevOps & System Engineer", company: "PayTech JSC", location: "Cau Giay, Ha Noi",
+    period: "02/2026 – 08/2026", color: "#a08060",
+    note: "Products: VitaPay & eMoney (Digital Wallet Applications)",
+    roleVi: "Kỹ sư DevOps & Hệ thống", locationVi: "Cầu Giấy, Hà Nội",
+    periodVi: "02/2026 – 08/2026",
+    noteVi: "Sản phẩm: VitaPay & eMoney (Ứng dụng ví điện tử)",
+    bullets: [
+      "Maintained Linux servers for VitaPay and eMoney and managed VM provisioning and lifecycle in VMware vSphere and vCenter.",
+      "Operated highly available MariaDB and PostgreSQL clusters, including load balancing, backups, and restores.",
+      "Built Jenkins CI/CD pipelines to deliver new services on Docker and Kubernetes with Helm and ArgoCD GitOps.",
+      "Centralized application logs and monitored infrastructure with Prometheus, Grafana, and Alertmanager.",
+      "Configured Keepalived (VRRP) for failover and managed DNS, TLS termination, and proxying in Cloudflare.",
+      "Coordinated VAS infrastructure with Viettel, VinaPhone, and MobiFone, including server installation, hardening, and monitoring.",
+    ],
+    bulletsVi: [
+      "Duy trì máy chủ Linux cho VitaPay và eMoney, cấp phát và quản lý vòng đời máy ảo trên VMware vSphere và vCenter.",
+      "Vận hành cụm MariaDB và PostgreSQL có tính sẵn sàng cao, gồm cân bằng tải, sao lưu và phục hồi.",
+      "Xây dựng pipeline Jenkins CI/CD để triển khai dịch vụ mới trên Docker và Kubernetes bằng Helm và ArgoCD theo GitOps.",
+      "Tập trung log ứng dụng và giám sát hạ tầng với Prometheus, Grafana và Alertmanager.",
+      "Cấu hình Keepalived (VRRP) cho chuyển đổi dự phòng và quản lý DNS, kết cuối TLS và proxy trên Cloudflare.",
+      "Phối hợp với Viettel, VinaPhone và MobiFone triển khai hạ tầng VAS, gồm lắp đặt máy chủ, gia cố bảo mật và giám sát.",
     ],
   },
   {
     role: "DevOps & System Admin", company: "MPSolutions Company", location: "Me Tri, Ha Noi",
-    period: "05/2024 – 09/2025", color: "#a08060", note: null,
+    period: "05/2024 – 09/2025", color: "#a08060",
     roleVi: "DevOps & Quản trị hệ thống", locationVi: "Mễ Trì, Hà Nội",
-    periodVi: "05/2024 – 09/2025", noteVi: null,
+    periodVi: "05/2024 – 09/2025",
     bullets: [
-      "Deployed and maintained applications on on-premises Ubuntu Server infrastructure.",
-      "Utilized VMware ESXi to manage virtual servers.",
-      "Designed and implemented CI/CD pipelines using Jenkins to automate build and deployment.",
-      "Built and maintained Testing, Staging, and Production environments.",
-      "Managed multi-container environments with Docker, Docker Compose, and basic Kubernetes deployments.",
-      "Set up and managed database infrastructure including backups, restoration, and load balancing.",
-      "Monitored system health and performance with Prometheus and Grafana.",
+      "Deploy and maintain applications on on-premises Ubuntu Server and manage VMs with VMware ESXi.",
+      "Set up and maintain Testing, Staging, and Production environments.",
+      "Run multi-container services with Docker Compose and automate builds and deployments with Jenkins.",
+      "Manage database backups, restores, and load balancing. Monitor system health with Prometheus and Grafana.",
     ],
     bulletsVi: [
-      "Triển khai và duy trì ứng dụng trên hạ tầng Ubuntu Server tại chỗ.",
-      "Sử dụng VMware ESXi để quản lý các máy chủ ảo.",
-      "Thiết kế và triển khai pipeline CI/CD bằng Jenkins để tự động hóa quá trình build và deploy.",
-      "Xây dựng và duy trì các môi trường Testing, Staging và Production.",
-      "Quản lý môi trường đa container bằng Docker, Docker Compose và các triển khai Kubernetes cơ bản.",
-      "Thiết lập và quản lý hạ tầng cơ sở dữ liệu, bao gồm sao lưu, phục hồi và cân bằng tải.",
-      "Giám sát tình trạng và hiệu năng hệ thống bằng Prometheus và Grafana.",
+      "Triển khai và duy trì ứng dụng trên Ubuntu Server tại chỗ, quản lý máy ảo bằng VMware ESXi.",
+      "Thiết lập và duy trì các môi trường Testing, Staging và Production.",
+      "Vận hành dịch vụ đa container bằng Docker Compose và tự động hóa build, triển khai với Jenkins.",
+      "Sao lưu, phục hồi và cân bằng tải cơ sở dữ liệu. Theo dõi tình trạng hệ thống bằng Prometheus và Grafana.",
     ],
   },
   {
-    role: "Frontend Intern", company: "Remote", location: "Remote",
-    period: "03/2024 – 05/2024", color: "#7a6a5a", note: null,
-    roleVi: "Thực tập sinh Frontend", locationVi: "Làm việc từ xa",
-    periodVi: "03/2024 – 05/2024", noteVi: null,
+    role: "Frontend Intern", company: "Remote",
+    period: "03/2024 – 05/2024", color: "#7a6a5a",
+    roleVi: "Thực tập sinh Frontend", companyVi: "Làm việc từ xa",
+    periodVi: "03/2024 – 05/2024",
     bullets: [
-      "Contributed to the development and maintenance of the Arobid web app using Next.js and TypeScript.",
-      "Fixed UI and logic-related bugs to improve user experience and interface stability.",
-      "Integrated and consumed backend APIs using Swagger for seamless data flow.",
-      "Followed code standards, participated in code reviews, and continuously improved coding skills.",
+      "Contributed to the Arobid web app using Next.js and TypeScript.",
+      "Integrated backend APIs using Swagger and fixed interface and application logic bugs.",
     ],
     bulletsVi: [
-      "Tham gia phát triển và bảo trì ứng dụng web Arobid bằng Next.js và TypeScript.",
-      "Sửa lỗi giao diện và logic nhằm cải thiện trải nghiệm người dùng và độ ổn định.",
-      "Tích hợp và sử dụng API backend qua Swagger để đảm bảo luồng dữ liệu liền mạch.",
-      "Tuân thủ tiêu chuẩn mã nguồn, tham gia review code và liên tục nâng cao kỹ năng lập trình.",
+      "Tham gia phát triển ứng dụng web Arobid bằng Next.js và TypeScript.",
+      "Tích hợp API backend qua Swagger và sửa lỗi giao diện, logic ứng dụng.",
     ],
   },
 ];
@@ -154,22 +175,23 @@ const COPY = {
       { id: "contact", label: "Contact" },
     ],
     location: "Ha Noi, Vietnam · DevOps Engineer",
-    intro: "Highly capable of working independently as well as collaboratively. Strong problem-solving skills with the ability to adapt quickly to changing tasks. Open-minded, receptive to feedback, and growth-oriented.",
-    heroStats: [["2+", "Years"], ["4+", "Projects"], ["2", "Companies"]],
+    intro: "I run AWS and Kubernetes infrastructure, automate delivery, and troubleshoot production systems using metrics and logs.",
+    heroStats: [["2+", "Years"], [PROJECTS.length, "Selected projects"], ["3", "Companies"]],
     scroll: "Scroll",
+    description: "Nguyễn Việt Hùng is a DevOps Engineer working with AWS EKS, Kubernetes, observability, CI/CD automation, and production troubleshooting.",
     aboutEyebrow: "About",
     aboutTitle: <>Engineering<br /><em>reliable</em><br />systems.</>,
     aboutParagraphs: [
-      "I'm a DevOps & System Engineer focused on cloud-native infrastructure, Kubernetes platforms, and production-grade observability. I work across the full stack — from container orchestration and CI/CD automation to database high availability and network security.",
-      "My experience spans managing VMware vSphere environments, building centralized monitoring with Prometheus & Grafana, deploying AI-driven incident remediation systems, and collaborating with major telecom providers (Viettel, VinaPhone, MobiFone) on enterprise VAS infrastructure.",
+      "At OpenCommerce Group, I troubleshoot workloads on AWS EKS and use observability data to assess resource sizing and scaling.",
+      "My background includes Linux server operations, VMware virtualization, and database high availability, backup, and recovery.",
     ],
     education: "Education",
     university: "University of Engineering and Technology",
     major: "Vietnam National University · Computer Networking & Data Communications",
     gpa: "GPA",
     stats: [
-      { num: 4, suffix: "+", label: "Projects" },
-      { num: 2, suffix: "", label: "Companies" },
+      { num: PROJECTS.length, suffix: "", label: "Selected projects" },
+      { num: 3, suffix: "", label: "Companies" },
       { num: 10, suffix: "+", label: "Tech Stack" },
       { num: 2, suffix: "+ yrs", label: "Experience" },
     ],
@@ -177,13 +199,19 @@ const COPY = {
     experienceTitle: <>Work <em>Experience</em></>,
     expertise: "Expertise",
     skillsTitle: <>Technical <em>Skills</em></>,
+    exploringTitle: "Currently exploring",
+    exploring: [
+      "Distributed tracing with OpenTelemetry, Elastic APM, Tempo, and Jaeger.",
+      "Cilium/Hubble, AWS VPC CNI chaining, and L3/L4 traffic visibility.",
+      "k6 performance testing with scenarios based on real traffic and logs.",
+    ],
     work: "Work",
     projectsTitle: <>Selected <em>Projects</em></>,
     projectLink: "Link",
     contactEyebrow: "Get In Touch",
     contactTitle: <>Let's connect<br /><em>& collaborate.</em></>,
     contactText: "Open to DevOps roles, infrastructure consulting, and interesting cloud-native projects.",
-    footer: "© 2025 Nguyễn Việt Hùng · Built with React & Framer Motion",
+    footer: "© 2026 Nguyễn Việt Hùng · Built with React & Framer Motion",
     backToTop: "Back to top ↑",
     themeLabel: "Toggle theme",
     languageLabel: "Chuyển sang tiếng Việt",
@@ -198,22 +226,23 @@ const COPY = {
       { id: "contact", label: "Liên hệ" },
     ],
     location: "Hà Nội, Việt Nam · Kỹ sư DevOps",
-    intro: "Có khả năng làm việc độc lập cũng như phối hợp nhóm hiệu quả. Kỹ năng giải quyết vấn đề tốt, thích nghi nhanh với những yêu cầu thay đổi. Luôn cởi mở, sẵn sàng tiếp nhận phản hồi và không ngừng phát triển.",
-    heroStats: [["2+", "Năm"], ["4+", "Dự án"], ["2", "Công ty"]],
+    intro: "Tôi vận hành hạ tầng AWS và Kubernetes, tự động hóa triển khai và dùng metrics, log để điều tra sự cố production.",
+    heroStats: [["2+", "Năm"], [PROJECTS.length, "Dự án tiêu biểu"], ["3", "Công ty"]],
     scroll: "Cuộn xuống",
+    description: "Nguyễn Việt Hùng, kỹ sư DevOps tập trung vào AWS EKS, Kubernetes, quan sát hệ thống, tự động hóa CI/CD và xử lý sự cố production.",
     aboutEyebrow: "Giới thiệu",
     aboutTitle: <>Kiến tạo<br />hệ thống <em>tin cậy.</em></>,
     aboutParagraphs: [
-      "Tôi là Kỹ sư DevOps & Hệ thống, tập trung vào hạ tầng cloud-native, nền tảng Kubernetes và khả năng quan sát đạt chuẩn production. Công việc của tôi trải dài từ điều phối container, tự động hóa CI/CD đến đảm bảo tính sẵn sàng cao cho cơ sở dữ liệu và bảo mật mạng.",
-      "Tôi có kinh nghiệm quản lý môi trường VMware vSphere, xây dựng hệ thống giám sát tập trung với Prometheus & Grafana, triển khai hệ thống AI xử lý sự cố và phối hợp cùng các nhà mạng lớn (Viettel, VinaPhone, MobiFone) trong các dự án hạ tầng VAS doanh nghiệp.",
+      "Tại OpenCommerce Group, tôi xử lý sự cố workload trên AWS EKS và dùng dữ liệu quan sát hệ thống để đánh giá cấu hình tài nguyên và phương án mở rộng.",
+      "Tôi có nền tảng vận hành máy chủ Linux, ảo hóa VMware, cùng kinh nghiệm về tính sẵn sàng cao, sao lưu và phục hồi cơ sở dữ liệu.",
     ],
     education: "Học vấn",
     university: "Trường Đại học Công nghệ",
     major: "Đại học Quốc gia Hà Nội · Mạng máy tính & Truyền thông dữ liệu",
     gpa: "Điểm GPA",
     stats: [
-      { num: 4, suffix: "+", label: "Dự án" },
-      { num: 2, suffix: "", label: "Công ty" },
+      { num: PROJECTS.length, suffix: "", label: "Dự án tiêu biểu" },
+      { num: 3, suffix: "", label: "Công ty" },
       { num: 10, suffix: "+", label: "Công nghệ" },
       { num: 2, suffix: "+ năm", label: "Kinh nghiệm" },
     ],
@@ -221,13 +250,19 @@ const COPY = {
     experienceTitle: <>Kinh nghiệm <em>làm việc</em></>,
     expertise: "Chuyên môn",
     skillsTitle: <>Kỹ năng <em>kỹ thuật</em></>,
+    exploringTitle: "Đang tìm hiểu",
+    exploring: [
+      "Truy vết phân tán với OpenTelemetry, Elastic APM, Tempo và Jaeger.",
+      "Cilium/Hubble, AWS VPC CNI chaining và quan sát lưu lượng L3/L4.",
+      "Kiểm thử hiệu năng bằng k6, chọn kịch bản dựa trên lưu lượng và log thực tế.",
+    ],
     work: "Sản phẩm",
     projectsTitle: <>Dự án <em>tiêu biểu</em></>,
     projectLink: "Xem",
     contactEyebrow: "Kết nối",
     contactTitle: <>Hãy kết nối<br /><em>& cùng hợp tác.</em></>,
     contactText: "Sẵn sàng cho các vị trí DevOps, tư vấn hạ tầng và những dự án cloud-native thú vị.",
-    footer: "© 2025 Nguyễn Việt Hùng · Xây dựng với React & Framer Motion",
+    footer: "© 2026 Nguyễn Việt Hùng · Xây dựng với React & Framer Motion",
     backToTop: "Lên đầu trang ↑",
     themeLabel: "Chuyển giao diện sáng/tối",
     languageLabel: "Switch to English",
@@ -391,6 +426,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.querySelector('meta[name="description"]').content = COPY[language].description;
   }, [language]);
 
   return (
@@ -425,7 +461,8 @@ export default function Portfolio() {
           border: 1px solid ${T.tagBorder};
           color: ${T.tagColor};
           background: ${T.tagBg};
-          white-space: nowrap;
+          overflow-wrap: anywhere;
+          max-width: 100%;
           transition: border-color 0.25s, background 0.25s;
         }
         .glass {
@@ -434,6 +471,10 @@ export default function Portfolio() {
           -webkit-backdrop-filter: blur(14px);
           border: 1px solid ${T.glassCardBorder};
         }
+        .hero-inner { max-width: 1200px; margin: 0 auto; padding: 120px 40px 80px; width: 100%; position: relative; }
+        .hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: center; }
+        .hero-photo { position: relative; width: min(350px, calc(100% - 48px)); }
+        .hero-intro { margin: 0 0 36px; }
         .skills-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
@@ -508,8 +549,13 @@ export default function Portfolio() {
         .language-toggle:hover { transform: translateY(-1px); background: ${T.contactHoverBg}; }
         .section-title em { color: ${T.accent}; }
         @media (max-width: 768px) {
-          .hero-grid { grid-template-columns: 1fr !important; }
-          .hero-img-col { display: none !important; }
+          .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+          .hero-inner { padding: 86px 24px 76px; }
+          .hero-photo { width: min(100%, clamp(156px, 48vw, 230px)); }
+          .hero-img-col .glass { display: none; }
+          .hero-intro { margin-bottom: 20px; }
+          #about, #experience, #skills, #projects, #contact { padding: 72px 24px !important; }
+          .exp-card, .exp-card:hover { padding-left: 18px; }
           .about-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
           .stats-row { grid-template-columns: repeat(2, 1fr) !important; }
           .desktop-nav { display: none !important; }
@@ -592,8 +638,8 @@ export default function Portfolio() {
 
       {/* HERO */}
       <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "120px 40px 80px", width: "100%", position: "relative" }}>
-          <div className="hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+        <div className="hero-inner">
+          <div className="hero-grid">
             <div>
               <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.15 }}>
                 <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: T.accent, marginBottom: 16 }}>
@@ -607,7 +653,7 @@ export default function Portfolio() {
               </motion.h1>
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45 }}>
                 <div style={{ height: 1, width: 52, background: `linear-gradient(to right, ${T.accent}55, transparent)`, marginBottom: 18 }} />
-                <p style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 15, lineHeight: 1.9, color: T.textMuted, maxWidth: 430, marginBottom: 36, marginTop: 0 }}>
+                <p className="hero-intro" style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 15, lineHeight: 1.9, color: T.textMuted, maxWidth: 430 }}>
                   {content.intro}
                 </p>
                 <div style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
@@ -624,19 +670,18 @@ export default function Portfolio() {
             {/* HERO PHOTO */}
             <div className="hero-img-col" style={{ display: "flex", justifyContent: "center", position: "relative" }}>
               <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ position: "relative" }}>
+                transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }} className="hero-photo">
                 <div style={{
-                  width: 350, height: 460, borderRadius: 14,
+                  aspectRatio: "350 / 460", borderRadius: 14,
                   border: `1px solid rgba(${T.accentR},0.22)`,
                   boxShadow: `0 32px 70px rgba(0,0,0,${dark ? 0.55 : 0.18})`,
                   background: T.heroBg,
                   overflow: "hidden", position: "relative"
                 }}>
                   <img
-                    src="/profile.jpg"
-                    alt="Nguyen Viet Hung"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
-                    onError={e => { e.target.style.display = "none"; }}
+                    src={`${import.meta.env.BASE_URL}profile.jpg`}
+                    alt="Nguyễn Việt Hùng"
+                    style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                   />
                   <div style={{ position: "absolute", inset: 0, background: T.heroOverlay }} />
                 </div>
@@ -722,7 +767,7 @@ export default function Portfolio() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
                   <div>
                     <div style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 600, color: T.textHeading }}>{isVietnamese ? exp.roleVi : exp.role}</div>
-                    <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, color: exp.color, marginTop: 3 }}>{exp.company} · {isVietnamese ? exp.locationVi : exp.location}</div>
+                    <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, color: exp.color, marginTop: 3 }}>{isVietnamese ? exp.companyVi ?? exp.company : exp.company}{exp.location && ` · ${isVietnamese ? exp.locationVi : exp.location}`}</div>
                     {(isVietnamese ? exp.noteVi : exp.note) && <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 12, color: T.textVeryFaint, marginTop: 3, fontStyle: "italic" }}>{isVietnamese ? exp.noteVi : exp.note}</div>}
                   </div>
                   <span style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 11, color: T.textVeryFaint, background: T.bgPeriod, border: `1px solid ${T.borderPeriod}`, padding: "3px 11px", borderRadius: 100, whiteSpace: "nowrap" }}>
@@ -761,12 +806,20 @@ export default function Portfolio() {
                   <span style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, fontWeight: 500, color: T.textHeading, letterSpacing: "0.02em" }}>{isVietnamese ? s.labelVi : s.label}</span>
                 </div>
                 <div className="skill-tags">
-                  {s.tags.map((t, j) => <span key={j} className="tag-pill">{t}</span>)}
+                  {s.tags.concat((isVietnamese ? s.extraTagsVi : s.extraTags) ?? []).map(tag => <span key={tag} className="tag-pill">{tag}</span>)}
                 </div>
               </div>
             </FadeUp>
           ))}
         </div>
+        <FadeUp>
+          <div className="skill-card" style={{ marginTop: 14 }}>
+            <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, color: T.textHeading, margin: 0 }}>{content.exploringTitle}</h3>
+            <ul style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, lineHeight: 1.8, color: T.textFaint, margin: 0, paddingInlineStart: 18 }}>
+              {content.exploring.map(topic => <li key={topic}>{topic}</li>)}
+            </ul>
+          </div>
+        </FadeUp>
       </section>
 
       <div className="divider-line" />
