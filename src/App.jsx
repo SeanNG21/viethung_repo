@@ -180,8 +180,8 @@ const COPY = {
     aboutEyebrow: "About",
     aboutTitle: <>Engineering<br /><em>reliable</em><br />systems.</>,
     aboutParagraphs: [
-      "Work at OpenCommerce Group centers on diagnosing production incidents across application and infrastructure layers, and using operational data to guide resource allocation and scaling.",
-      "Earlier roles covered Linux and VMware operations for digital wallets, database high availability, and release automation across environments.",
+      "DevOps experience spans cloud infrastructure operations, release automation, and production troubleshooting across application and infrastructure layers.",
+      "A background in Linux, VMware, and database operations complements work with AWS and Kubernetes, with a focus on service reliability and scaling.",
     ],
     education: "Education",
     university: "University of Engineering and Technology",
@@ -225,8 +225,8 @@ const COPY = {
     aboutEyebrow: "Giới thiệu",
     aboutTitle: <>Kiến tạo<br />hệ thống<br /><em>tin cậy.</em></>,
     aboutParagraphs: [
-      "Công việc tại OpenCommerce Group tập trung vào truy nguyên sự cố từ ứng dụng đến hạ tầng, đồng thời dùng dữ liệu vận hành để đề xuất phương án phân bổ tài nguyên và mở rộng hệ thống.",
-      "Kinh nghiệm trước đây bao gồm vận hành hạ tầng Linux và VMware cho nền tảng ví điện tử, duy trì tính sẵn sàng của cơ sở dữ liệu và tự động hóa phát hành qua nhiều môi trường.",
+      "Kinh nghiệm DevOps bao quát vận hành hạ tầng đám mây, tự động hóa triển khai và phân tích sự cố từ tầng ứng dụng đến hạ tầng.",
+      "Nền tảng Linux, VMware và quản trị cơ sở dữ liệu hỗ trợ công việc vận hành trên AWS và Kubernetes, với trọng tâm là độ tin cậy và khả năng mở rộng của dịch vụ.",
     ],
     education: "Học vấn",
     university: "Trường Đại học Công nghệ",
