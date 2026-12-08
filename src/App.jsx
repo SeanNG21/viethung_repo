@@ -59,42 +59,25 @@ const EXPERIENCES = [
     role: "DevOps Engineer", company: "OpenCommerce Group (OCG)",
     period: "08/2026 – Present", color: "#c6a77d",
     roleVi: "Kỹ sư DevOps", periodVi: "08/2026 – Hiện tại",
-    skills: [
-      {
-        label: "AWS & Cloud Infrastructure", labelVi: "Hạ tầng AWS",
-        detail: "EKS, EC2, Graviton, VPC, NAT Gateway, subnets, route tables, ENIs, ALB/NLB, CloudFront, S3, RDS",
-      },
-      {
-        label: "Kubernetes & Autoscaling", labelVi: "Kubernetes & Tự động mở rộng",
-        detail: "Karpenter, HPA, KEDA, scheduling, resource requests and limits, node capacity, workload sizing",
-        detailVi: "Karpenter, HPA, KEDA, lập lịch Pod, requests/limits, năng lực node và phân bổ tài nguyên",
-      },
-      {
-        label: "Reliability & Troubleshooting", labelVi: "Độ tin cậy & Xử lý sự cố",
-        detail: "Root cause analysis, Pod and node lifecycle, PDB, readiness, graceful shutdown",
-        detailVi: "Phân tích nguyên nhân gốc, vòng đời Pod và node, PDB, readiness, graceful shutdown",
-      },
-      {
-        label: "Monitoring & Alerting", labelVi: "Giám sát & Cảnh báo",
-        detail: "Prometheus, Prometheus Operator, kube-prometheus-stack, Thanos, Grafana, Alertmanager",
-      },
-      {
-        label: "Logging, APM & Distributed Tracing", labelVi: "Nhật ký, APM & Truy vết phân tán",
-        detail: "Elasticsearch, Kibana, OpenResty, Sentry, OpenTelemetry, Elastic APM, Grafana Tempo",
-      },
-      {
-        label: "Kubernetes Networking & Access", labelVi: "Mạng Kubernetes & Kiểm soát truy cập",
-        detail: "Cilium, Hubble, AWS VPC CNI, NetworkPolicy, Kubernetes RBAC, Amazon Cognito",
-      },
-      {
-        label: "Databases & Caching", labelVi: "Cơ sở dữ liệu & Bộ nhớ đệm",
-        detail: "Amazon RDS for MySQL, MySQL replication, PostgreSQL, Redis",
-        detailVi: "Amazon RDS for MySQL, sao chép dữ liệu MySQL, PostgreSQL, Redis",
-      },
-      {
-        label: "CI/CD & GitOps", labelVi: "CI/CD & GitOps",
-        detail: "GitLab CI/CD, ArgoCD",
-      },
+    bullets: [
+      "Operate Kubernetes platforms on AWS EKS and investigate the root causes of incidents affecting workloads and shared infrastructure.",
+      "Evaluate capacity and resource sizing for workloads and node groups, including Graviton options, and work with Karpenter, HPA, and KEDA on autoscaling.",
+      "Review AWS compute, networking, and traffic delivery across EC2, VPC, load balancers, CloudFront, and S3 to identify opportunities for optimization.",
+      "Use Prometheus, Thanos, and Grafana for monitoring and correlate application and reverse proxy logs in Elasticsearch and Kibana.",
+      "Work with OpenTelemetry, Elastic APM, and Grafana Tempo to assess how application performance and distributed traces can support troubleshooting.",
+      "Work with Cilium and Hubble for Kubernetes network visibility, and review service connectivity and access controls with NetworkPolicy, RBAC, and Amazon Cognito.",
+      "Help investigate issues affecting data services, including MySQL on Amazon RDS, PostgreSQL, and Redis.",
+      "Support application releases on Kubernetes with GitLab CI/CD and ArgoCD in a GitOps workflow.",
+    ],
+    bulletsVi: [
+      "Vận hành nền tảng Kubernetes trên AWS EKS và phân tích nguyên nhân gốc của các sự cố ảnh hưởng đến ứng dụng và hạ tầng.",
+      "Đánh giá nhu cầu tài nguyên của ứng dụng và nhóm node, bao gồm lựa chọn Graviton, đồng thời làm việc với Karpenter, HPA và KEDA để tự động mở rộng.",
+      "Rà soát hạ tầng tính toán, mạng và phân phối lưu lượng trên AWS, từ EC2 và VPC đến cân bằng tải, CloudFront và S3, để đề xuất phương án tối ưu.",
+      "Theo dõi tình trạng hệ thống với Prometheus, Thanos và Grafana, đồng thời phân tích nhật ký ứng dụng và reverse proxy trên Elasticsearch và Kibana.",
+      "Làm việc với OpenTelemetry, Elastic APM và Grafana Tempo để đánh giá hiệu năng ứng dụng và khả năng truy vết sự cố giữa các dịch vụ.",
+      "Làm việc với Cilium và Hubble để quan sát mạng Kubernetes, đồng thời rà soát kết nối và quyền truy cập với NetworkPolicy, RBAC và Amazon Cognito.",
+      "Tham gia phân tích sự cố liên quan đến các dịch vụ dữ liệu, gồm MySQL trên Amazon RDS, PostgreSQL và Redis.",
+      "Tham gia vận hành quy trình phát hành ứng dụng lên Kubernetes với GitLab CI/CD và ArgoCD theo GitOps.",
     ],
   },
   {
@@ -211,7 +194,6 @@ const COPY = {
       { num: 2, suffix: "+ yrs", label: "Experience" },
     ],
     career: "Career",
-    roleSkills: "Technical skills",
     experienceTitle: <>Work <em>Experience</em></>,
     expertise: "Expertise",
     skillsTitle: <>Technical <em>Skills</em></>,
@@ -257,7 +239,6 @@ const COPY = {
       { num: 2, suffix: "+ năm", label: "Kinh nghiệm" },
     ],
     career: "Sự nghiệp",
-    roleSkills: "Kỹ năng chuyên môn",
     experienceTitle: <>Kinh nghiệm <em>làm việc</em></>,
     expertise: "Chuyên môn",
     skillsTitle: <>Kỹ năng <em>kỹ thuật</em></>,
@@ -796,19 +777,11 @@ export default function Portfolio() {
                     {isVietnamese ? exp.periodVi : exp.period}
                   </span>
                 </div>
-                {exp.skills && (
-                  <h3 style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, fontWeight: 600, color: T.textHeading, margin: "14px 0 10px" }}>
-                    {content.roleSkills}
-                  </h3>
-                )}
-                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: exp.skills ? 8 : 5 }}>
-                  {(exp.skills ?? (isVietnamese ? exp.bulletsVi : exp.bullets).map(detail => ({ detail }))).map(({ label, labelVi, detail, detailVi }) => (
-                    <li key={label ?? detail} style={{ display: "flex", gap: 8, fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, lineHeight: 1.8, color: T.textFaint }}>
+                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 5 }}>
+                  {(isVietnamese ? exp.bulletsVi : exp.bullets).map(bullet => (
+                    <li key={bullet} style={{ display: "flex", gap: 8, fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 13, lineHeight: 1.8, color: T.textFaint }}>
                       <span aria-hidden="true" style={{ color: exp.color, flexShrink: 0, marginTop: 2 }}>▸</span>
-                      <span>
-                        {label && <><strong style={{ color: T.textHeading }}>{isVietnamese ? labelVi : label}</strong>{" · "}</>}
-                        {isVietnamese ? detailVi ?? detail : detail}
-                      </span>
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
