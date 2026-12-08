@@ -175,7 +175,7 @@ const COPY = {
     location: "Ha Noi, Vietnam · DevOps Engineer",
     intro: "DevOps engineering focused on reliable AWS and Kubernetes operations, scalable infrastructure, and automated software delivery.",
     heroStats: [["2+", "Years"], [PROJECTS.length, "Selected projects"], [EXPERIENCES.length, "Companies"]],
-    scroll: "Scroll",
+    scroll: "About me",
     description: "Nguyễn Việt Hùng is a DevOps Engineer working with AWS EKS, Kubernetes, observability, CI/CD automation, and production troubleshooting.",
     aboutEyebrow: "About",
     aboutTitle: <>Engineering<br /><em>reliable</em><br />systems.</>,
@@ -220,7 +220,7 @@ const COPY = {
     location: "Hà Nội, Việt Nam · Kỹ sư DevOps",
     intro: "Chuyên môn DevOps tập trung vào vận hành ổn định trên AWS và Kubernetes, mở rộng hạ tầng theo nhu cầu và tự động hóa triển khai.",
     heroStats: [["2+", "Năm"], [PROJECTS.length, "Dự án tiêu biểu"], [EXPERIENCES.length, "Công ty"]],
-    scroll: "Cuộn xuống",
+    scroll: "Xem giới thiệu",
     description: "Nguyễn Việt Hùng, kỹ sư DevOps tập trung vào AWS EKS, Kubernetes, quan sát hệ thống, tự động hóa CI/CD và xử lý sự cố production.",
     aboutEyebrow: "Giới thiệu",
     aboutTitle: <>Kiến tạo<br />hệ thống<br /><em>tin cậy.</em></>,
@@ -341,8 +341,6 @@ export default function Portfolio() {
     glow2: "rgba(198,167,125,0.04)",
     footerText: "rgba(231,229,228,0.18)",
     footerLink: "rgba(198,167,125,0.45)",
-    scrollLabel: "rgba(231,229,228,0.22)",
-    scrollChevron: "rgba(198,167,125,0.38)",
     navBorder: "rgba(198,167,125,0.08)",
   } : {
     bg: "#f7f5f2",
@@ -389,8 +387,6 @@ export default function Portfolio() {
     glow2: "rgba(154,115,72,0.05)",
     footerText: "rgba(26,23,20,0.28)",
     footerLink: "rgba(154,115,72,0.6)",
-    scrollLabel: "rgba(26,23,20,0.28)",
-    scrollChevron: "rgba(154,115,72,0.5)",
     navBorder: "rgba(154,115,72,0.1)",
   };
 
@@ -457,11 +453,28 @@ export default function Portfolio() {
           -webkit-backdrop-filter: blur(14px);
           border: 1px solid ${T.glassCardBorder};
         }
-        .hero-inner { max-width: 1200px; margin: 0 auto; padding: 120px 40px 80px; width: 100%; position: relative; }
+        .hero-inner {
+          display: grid; grid-template-rows: 1fr auto; row-gap: 24px;
+          width: 100%; max-width: 1200px; min-height: 100vh; min-height: 100svh;
+          margin: 0 auto; padding: 120px 40px 24px;
+        }
+        .hero-scroll {
+          justify-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 3px; min-height: 44px; padding: 6px 14px; border-radius: 8px;
+          color: ${T.textMuted}; text-decoration: none;
+          font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.4;
+        }
+        .hero-scroll:hover { color: ${T.accent}; }
+        .hero-scroll:focus-visible { outline: 2px solid ${T.accent}; outline-offset: 3px; }
+        .hero-scroll svg { color: ${T.accent}; }
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-scroll svg { animation: float0 2.2s ease-in-out infinite; }
+        }
+        #about { scroll-margin-top: 58px; }
         .hero-grid {
           display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
           grid-template-areas: "identity portrait" "summary portrait";
-          grid-template-rows: 1fr 1fr; column-gap: 64px;
+          grid-template-rows: 1fr 1fr; column-gap: 64px; align-self: center;
         }
         .hero-identity { grid-area: identity; align-self: end; min-width: 0; }
         .hero-name { font-size: clamp(48px, 6.5vw, 84px); margin: 0 0 18px; }
@@ -549,7 +562,7 @@ export default function Portfolio() {
             grid-template-areas: "identity portrait" "summary summary";
             grid-template-rows: auto auto; gap: 22px 14px;
           }
-          .hero-inner { padding: 82px clamp(16px, 5vw, 32px) 76px; }
+          .hero-inner { padding: 82px clamp(16px, 5vw, 32px) 18px; }
           .hero-identity { align-self: center; }
           .hero-name { font-size: clamp(29px, 8.7vw, 62px); margin-bottom: 0; }
           .hero-photo { width: min(100%, 216px); }
@@ -639,7 +652,7 @@ export default function Portfolio() {
       </AnimatePresence>
 
       {/* HERO */}
-      <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", position: "relative", zIndex: 1 }}>
+      <section id="home" style={{ position: "relative", zIndex: 1 }}>
         <div className="hero-inner">
           <div className="hero-grid">
             <div className="hero-identity">
@@ -701,13 +714,10 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
-            style={{ position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-            <span style={{ fontFamily: "'Be Vietnam Pro', sans-serif", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: T.scrollLabel }}>{content.scroll}</span>
-            <motion.div animate={{ y: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-              <ChevronDown size={14} style={{ color: T.scrollChevron }} />
-            </motion.div>
-          </motion.div>
+          <a className="hero-scroll" href="#about">
+            {content.scroll}
+            <ChevronDown size={16} aria-hidden="true" />
+          </a>
         </div>
       </section>
 
